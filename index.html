@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فيديو سري ممنوع التداول 😱</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: black;
+            color: red;
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            animation: flicker 0.5s infinite alternate;
+            padding: 40px;
+            border: 3px solid red;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 50px red;
+            max-width: 80%;
+        }
+        h1 {
+            font-size: 2.5em;
+            text-shadow: 0 0 20px red;
+        }
+        p {
+            font-size: 1.5em;
+            margin: 30px 0;
+        }
+        button {
+            padding: 20px 40px;
+            font-size: 2em;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: darkred;
+            transform: scale(1.2);
+        }
+        #scare {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black center / contain no-repeat;
+            display: none;
+            z-index: 999;
+        }
+        @keyframes flicker {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+        @keyframes shake {
+            0% { transform: translate(0, 0); }
+            10% { transform: translate(-10px, -10px); }
+            20% { transform: translate(10px, -10px); }
+            30% { transform: translate(-10px, 10px); }
+            40% { transform: translate(10px, 10px); }
+            50% { transform: translate(0, 0); }
+            100% { transform: translate(0, 0); }
+        }
+        @keyframes zoomflash {
+            0% { transform: scale(0.1); opacity: 0; filter: brightness(1); }
+            50% { filter: brightness(5); }
+            100% { transform: scale(3); opacity: 1; filter: brightness(1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>تحذير: فيديو ممنوع التداول 😈</h1>
+        <p>ده فيديو حقيقي مرعب جداً، بس لو قلبك قوي اضغط تشوفه...<br>متفتحوش لوحدك في الضلمة!</p>
+        <button onclick="prank()">شغل الفيديو</button>
+    </div>
+
+    <div id="scare"></div>
+
+    <audio id="scream" src="https://www.soundjay.com/human/sounds/scream-3.mp3"></audio>
+
+    <script>
+        function prank() {
+            const scare = document.getElementById('scare');
+            const audio = document.getElementById('scream');
+            
+            // خلفية سودا واهتزاز الشاشة
+            document.body.style.background = 'black';
+            document.body.style.animation = 'shake 0.5s infinite';
+            
+            setTimeout(() => {
+                scare.style.display = 'block';
+                scare.style.backgroundImage = "url('https://media.tenor.com/3xctN5Ok7qYAAAAM/scary-movie2-exorcist.gif')";
+                scare.style.animation = 'zoomflash 0.8s forwards';
+                audio.volume = 1.0; // صوت عالي أوي
+                audio.play();
+                
+                // يخلي الصوت يفضل يعلب لوحده
+                audio.loop = true;
+            }, 800);
+        }
+    </script>
+</body>
+</html>
